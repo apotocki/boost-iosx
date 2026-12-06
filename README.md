@@ -153,40 +153,25 @@ Then install the dependencies:
 ```    
 
 ## As an advertisement...
-The Boost libraries built by this project are used in PotoHEX, my iOS application on the App Store. Please check out my applications:
+The Boost libraries built by this project are used in Otok Hex, my hex editor for iPhone and iPad. Please check out my applications:
 
 <table align="center" border="0" cellspacing="0" cellpadding="0">
   <tr>
     <td>
-      <a href="https://apps.apple.com/us/app/potohex/id1620963302">
-        <img src="https://is4-ssl.mzstatic.com/image/thumb/Purple112/v4/78/d6/f8/78d6f802-78f6-267a-8018-751111f52c10/AppIcon-0-1x_U007emarketing-0-10-0-85-220.png/460x0w.webp" width="70" />
+      <a href="https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6a/93/54/6a9354b8-3046-8e7c-7459-ba0a27920013/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/140x140bb.png" width="70" />
       </a>
     </td>
     <td>
-      <a href="https://apps.apple.com/us/app/potohex/id1620963302">PotoHEX</a><br />
-      HEX File Viewer &amp; Editor<br />
-      iOS &middot; App Store
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <a href="https://play.google.com/store/apps/details?id=com.potohex">
-        <img src="https://play-lh.googleusercontent.com/we6L4zSvYH6K8K19sN7A1aS2Mlkp2kxWN-QSna0vHJEioxFB-dfMGUBUG2m6Bg-VqLaX50_PcgdyJd45A4z8ew=s140" width="70" />
-      </a>
-    </td>
-    <td>
-      <a href="https://play.google.com/store/apps/details?id=com.potohex">Otok Hex</a><br />
-      HEX File Viewer<br />
-      Android &middot; Google Play
+      <b>Otok Hex</b> &mdash; Hex Editor<br />
+      <a href="https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302">App Store</a> (iPhone, iPad) &middot; <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a> (Android)
     </td>
   </tr>
 </table>
 
-PotoHEX is designed for viewing and editing files at the byte or character level, calculating hashes, encoding/decoding data, and compressing/decompressing selected byte ranges.
+Otok Hex (formerly PotoHEX) is a hex editor for iPhone and iPad: view and edit any file byte by byte next to its text in the encoding you choose, and run checksums, hashes, encoders, ciphers and compressors on any part of it. On Android it lets you inspect any file's bytes in hex and text, with Wi-Fi access to the files from your PC.
 
-Otok Hex lets you inspect any file's bytes in hex and text on Android, with Wi-Fi access to the files from your PC.
-
-If you find this project useful, you can support my open-source work by trying [PotoHEX](https://apps.apple.com/us/app/potohex/id1620963302) on the App Store or [Otok Hex](https://play.google.com/store/apps/details?id=com.potohex) on Google Play.
+If you find this project useful, you can support my open-source work by trying Otok Hex on the [App Store](https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302) or [Google Play](https://play.google.com/store/apps/details?id=com.potohex).
 
 ---
 
