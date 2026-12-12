@@ -312,6 +312,13 @@ else
 	cp -f tools/build/src/tools/features/instruction-set-feature.jam.orig tools/build/src/tools/features/instruction-set-feature.jam
 fi
 patch tools/build/src/tools/features/instruction-set-feature.jam $SCRIPT_DIR/instruction-set-feature.jam.patch
+# Asio 1.93 reaches sendmsg_x and recvmsg_x through syscall(), which the tvOS and watchOS SDKs prohibit
+if [[ ! -f boost/asio/detail/config.hpp.orig ]]; then
+	cp -f boost/asio/detail/config.hpp boost/asio/detail/config.hpp.orig
+else
+	cp -f boost/asio/detail/config.hpp.orig boost/asio/detail/config.hpp
+fi
+patch -p1 < $SCRIPT_DIR/asio-recvmmsg-tvos-watchos.patch
 
 
 B2_BUILD_OPTIONS="-j$THREAD_COUNT address-model=64 release link=static runtime-link=shared define=BOOST_SPIRIT_THREADSAFE cxxflags=\"-std=c++20\""

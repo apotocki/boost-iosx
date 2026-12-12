@@ -1,0 +1,35 @@
+Boost.Asio 1.93 for tvOS and watchOS: no sendmsg_x and recvmsg_x. Asio 1.93 enables its batched send
+and receive (BOOST_ASIO_HAS_RECVMMSG_SENDMMSG) on every Apple platform and reaches sendmsg_x and
+recvmsg_x through syscall(), which the tvOS and watchOS SDKs mark prohibited: anything that includes
+the socket operations (Boost.Log's syslog backend, any user of Asio sockets) fails to compile there.
+macOS, iOS and visionOS keep them (syscall is only deprecated there, which Asio silences).
+
+diff --git a/boost/asio/detail/config.hpp b/boost/asio/detail/config.hpp
+index fd2f7fe..e0f8820 100644
+--- a/boost/asio/detail/config.hpp
++++ b/boost/asio/detail/config.hpp
+@@ -1141,14 +1141,19 @@
+ 
+ // Linux, FreeBSD, NetBSD, OpenBSD, AIX, QNX: sendmmsg and recvmmsg.
+ // Mac OS X: sendmsg_x and recvmsg_x.
++// tvOS and watchOS: none, they are reached through syscall(), which their SDKs prohibit.
+ #if !defined(BOOST_ASIO_HAS_RECVMMSG_SENDMMSG)
+ # if !defined(BOOST_ASIO_DISABLE_RECVMMSG_SENDMMSG)
+ #  if (defined(__MACH__) && defined(__APPLE__))
+-#   define BOOST_ASIO_HAS_RECVMMSG_SENDMMSG 1
+-#   if !defined(BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH)
+-#    include <limits.h>
+-#    define BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH IOV_MAX
+-#   endif // !defined(BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH)
++#   include <TargetConditionals.h>
++#   if !(defined(TARGET_OS_TV) && TARGET_OS_TV) \
++     && !(defined(TARGET_OS_WATCH) && TARGET_OS_WATCH)
++#    define BOOST_ASIO_HAS_RECVMMSG_SENDMMSG 1
++#    if !defined(BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH)
++#     include <limits.h>
++#     define BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH IOV_MAX
++#    endif // !defined(BOOST_ASIO_RECVMMSG_SENDMMSG_MAX_BATCH)
++#   endif // !TARGET_OS_TV && !TARGET_OS_WATCH
+ #  endif // (defined(__MACH__) && defined(__APPLE__))
+ #  if defined(__linux__)
+ #   if (__GLIBC__ > 2) || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 12)
