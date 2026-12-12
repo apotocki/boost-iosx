@@ -4,8 +4,8 @@ set -euo pipefail
 THREAD_COUNT=$(sysctl hw.ncpu | awk '{print $2}')
 HOST_ARC=$( uname -m )
 XCODE_ROOT=$( xcode-select -print-path )
-BOOST_VER=1.92.0
-EXPECTED_HASH="5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c"
+BOOST_VER=1.93.0
+EXPECTED_HASH="f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb"
 MACOSX_VERSION_ARM=12.3
 MACOSX_VERSION_X86_64=12.0
 IOS_VERSION=15.0

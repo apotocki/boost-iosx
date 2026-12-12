@@ -4,6 +4,7 @@
       "series": "1",
       "title": "1.x upstream versions",
       "versions": [
+        "1.93.0",
         "1.92.0",
         "1.91.0",
         "1.90.0",
