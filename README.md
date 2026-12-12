@@ -1,8 +1,8 @@
 # Boost C++ for iOS, watchOS, tvOS, visionOS, macOS, Catalyst, Simulators - Intel(x86_64) / Apple Silicon(arm64)
 
-> **Boost is now available through [otok](https://otok-dev.github.io/)**, which builds it from source on your machine for the platforms of your app: see [Using otok](https://github.com/apotocki/boost-iosx/blob/master/README.md#using-otok-recommended) in the `master` branch. otok provides the current versions of Boost; this branch keeps the build scripts of Boost 1.92.0.
+> **Boost is now available through [otok](https://otok-dev.github.io/)**, which builds it from source on your machine for the platforms of your app: see [Using otok](https://github.com/apotocki/boost-iosx/blob/master/README.md#using-otok-recommended) in the `master` branch. otok provides the current versions of Boost; this branch keeps the build scripts of Boost 1.93.0.
 
-Supported version: 1.92.0
+Supported version: 1.93.0
 
 This repository provides a universal script for building static Boost C++ libraries for use in iOS, watchOS, tvOS, visionOS, and macOS & Catalyst applications.
 
@@ -51,7 +51,7 @@ graph_parallel, mpi, python
 # Build Manually
 ```
     # clone the repo
-    git clone -b 1.92.0 https://github.com/apotocki/boost-iosx
+    git clone -b 1.93.0 https://github.com/apotocki/boost-iosx
     
     # build libraries
     cd boost-iosx
@@ -99,17 +99,17 @@ scripts/build.sh -p=ios,iossim-x86_64 --rebuild
 Add the following lines into your project's Podfile:
 ```
     use_frameworks!
-    pod 'boost-iosx', '~> 1.92.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
+    pod 'boost-iosx', '~> 1.93.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
     # or optionally more precisely e.g.:
-    # pod 'boost-iosx', :git => 'https://github.com/apotocki/boost-iosx', :tag => '1.92.0.3'
+    # pod 'boost-iosx', :git => 'https://github.com/apotocki/boost-iosx', :tag => '1.93.0.0'
 ```
 
 New versions are published to the [apotocki/cocoapods-specs](https://github.com/apotocki/cocoapods-specs) spec repo, because CocoaPods Trunk becomes read-only on December 2, 2026; `:source` makes CocoaPods take the pod from there.
 
 If you want to use specific boost libraries, specify them as in the following example for log and program_options libraries:
 ``` 
-    pod 'boost-iosx/log', '~> 1.92.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
-    pod 'boost-iosx/program_options', '~> 1.92.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
+    pod 'boost-iosx/log', '~> 1.93.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
+    pod 'boost-iosx/program_options', '~> 1.93.0', :source => 'https://github.com/apotocki/cocoapods-specs.git'
     # Note: Some libraries depend on other Boost libraries. In this case, you should explicitly add all their dependencies to your Podfile.
 ```
 Then install the dependencies:
@@ -118,40 +118,25 @@ Then install the dependencies:
 ```
 
 ## As an advertisement...
-The Boost libraries built by this project are used in PotoHEX, my iOS application on the App Store. Please check out my applications:
+The Boost libraries built by this project are used in Otok Hex, my hex editor for iPhone and iPad. Please check out my applications:
 
 <table align="center" border="0" cellspacing="0" cellpadding="0">
   <tr>
     <td>
-      <a href="https://apps.apple.com/us/app/potohex/id1620963302">
-        <img src="https://is4-ssl.mzstatic.com/image/thumb/Purple112/v4/78/d6/f8/78d6f802-78f6-267a-8018-751111f52c10/AppIcon-0-1x_U007emarketing-0-10-0-85-220.png/460x0w.webp" width="70" />
+      <a href="https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6a/93/54/6a9354b8-3046-8e7c-7459-ba0a27920013/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/140x140bb.png" width="70" />
       </a>
     </td>
     <td>
-      <a href="https://apps.apple.com/us/app/potohex/id1620963302">PotoHEX</a><br />
-      HEX File Viewer &amp; Editor<br />
-      iOS &middot; App Store
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <a href="https://play.google.com/store/apps/details?id=com.potohex">
-        <img src="https://play-lh.googleusercontent.com/we6L4zSvYH6K8K19sN7A1aS2Mlkp2kxWN-QSna0vHJEioxFB-dfMGUBUG2m6Bg-VqLaX50_PcgdyJd45A4z8ew=s140" width="70" />
-      </a>
-    </td>
-    <td>
-      <a href="https://play.google.com/store/apps/details?id=com.potohex">Otok Hex</a><br />
-      HEX File Viewer<br />
-      Android &middot; Google Play
+      <b>Otok Hex</b> &mdash; Hex Editor<br />
+      <a href="https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302">App Store</a> (iPhone, iPad) &middot; <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a> (Android)
     </td>
   </tr>
 </table>
 
-PotoHEX is designed for viewing and editing files at the byte or character level, calculating hashes, encoding/decoding data, and compressing/decompressing selected byte ranges.
+Otok Hex (formerly PotoHEX) is a hex editor for iPhone and iPad: view and edit any file byte by byte next to its text in the encoding you choose, and run checksums, hashes, encoders, ciphers and compressors on any part of it. On Android it lets you inspect any file's bytes in hex and text, with Wi-Fi access to the files from your PC.
 
-Otok Hex lets you inspect any file's bytes in hex and text on Android, with Wi-Fi access to the files from your PC.
-
-If you find this project useful, you can support my open-source work by trying [PotoHEX](https://apps.apple.com/us/app/potohex/id1620963302) on the App Store or [Otok Hex](https://play.google.com/store/apps/details?id=com.potohex) on Google Play.
+If you find this project useful, you can support my open-source work by trying Otok Hex on the [App Store](https://apps.apple.com/us/app/otok-hex-hex-editor/id1620963302) or [Google Play](https://play.google.com/store/apps/details?id=com.potohex).
 
 ---
 
